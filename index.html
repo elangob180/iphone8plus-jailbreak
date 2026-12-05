@@ -257,6 +257,65 @@
     }
     .btn:hover { background: rgba(56, 189, 248, 0.25); text-decoration: none; }
 
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .repo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid var(--border);
+    }
+
+    .repo-meta { min-width: 0; }
+    .repo-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .repo-url {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+      flex-shrink: 0;
+    }
+    .sileo-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #ccfbf1;
+      transition: all 0.18s ease;
+    }
+    .sileo-btn:hover {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.35), rgba(56, 189, 248, 0.35));
+      text-decoration: none;
+    }
+
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -449,8 +508,9 @@
           <div class="step-num">5</div>
           <div>
             <h3>Verify &amp; Configure Sileo Sources</h3>
-            <p>Confirm jailbreak status in 3uTools, open the <strong>palera1n</strong> loader app to bootstrap Sileo, then add your repositories:</p>
-            <pre id="repos-block"><code>https://apt.procurs.us/
+            <p>Confirm jailbreak status in 3uTools, open the <strong>palera1n</strong> loader app to bootstrap Sileo, then tap <strong>Add to Sileo</strong> on your iPhone (or copy all URLs at once):</p>
+            <div id="repo-grid" class="repo-grid"></div>
+            <pre id="repos-block" style="display:none;"><code>https://apt.procurs.us/
 https://ellekit.space/
 https://repo.palera.in/
 https://repo.chariz.com/
@@ -462,7 +522,7 @@ https://sparkdev.me/
 http://tigisoftware.com/repo/
 https://skitty.xyz/repo/
 https://ivintagelover.github.io/repo/</code></pre>
-            <button class="btn" onclick="copyText('repos-block', this)">📋 Copy All Repo URLs</button>
+            <button class="btn" onclick="copyText('repos-block', this)">📋 Copy All 12 Repo URLs</button>
           </div>
         </div>
       </div>
@@ -613,9 +673,35 @@ sudo ./scripts/reinstall-tweaks.sh</code></pre>
       document.getElementById('lightbox').classList.add('open');
     }
 
+    // Render Sileo Repositories with one-tap sileo://source/ links
+    const sileoRepos = [
+      { name: 'Procursus', url: 'https://apt.procurs.us/' },
+      { name: 'ElleKit', url: 'https://ellekit.space/' },
+      { name: 'palera1n Official', url: 'https://repo.palera.in/' },
+      { name: 'Chariz', url: 'https://repo.chariz.com/' },
+      { name: 'Havoc', url: 'https://havoc.app/' },
+      { name: 'BigBoss', url: 'http://apt.thebigboss.org/repofiles/cydia/' },
+      { name: 'CoreUX', url: 'https://therealhoodboy.github.io/coreux/' },
+      { name: "MTAC's Repo", url: 'https://mtac.app/repo/' },
+      { name: 'SparkDev', url: 'https://sparkdev.me/' },
+      { name: 'TIGI Software', url: 'http://tigisoftware.com/repo/' },
+      { name: "Skitty's Repo", url: 'https://skitty.xyz/repo/' },
+      { name: 'iVintageRepo', url: 'https://ivintagelover.github.io/repo/' }
+    ];
+
+    document.getElementById('repo-grid').innerHTML = sileoRepos.map(r => `
+      <div class="repo-item">
+        <div class="repo-meta">
+          <div class="repo-name"><span class="status-dot" title="Verified online"></span>${r.name}</div>
+          <span class="repo-url">${r.url}</span>
+        </div>
+        <a class="sileo-btn" href="sileo://source/${r.url}">+ Sileo</a>
+      </div>
+    `).join('');
+
     // Copy helper
     function copyText(id, btn) {
-      const text = document.getElementById(id).innerText.trim();
+      const text = document.getElementById(id).textContent.trim();
       navigator.clipboard.writeText(text).then(() => {
         const orig = btn.innerText;
         btn.innerText = '✅ Copied!';
