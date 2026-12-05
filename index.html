@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone 8 Plus — iOS 16.7.15 Jailbreak Guide (palera1n + Hacktivator)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 11, 20, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); background: var(--surface); }
+    .tab-btn.active {
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 28px 20px 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 70%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 24px;
+      font-size: 1.02rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .stat-card { text-align: left; padding: 16px; }
+    .stat-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat-value { font-size: 1.05rem; font-weight: 600; margin-top: 4px; }
+
+    .section { display: none; animation: fadeIn 0.22s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin: 26px 0 14px;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 { font-size: 1.08rem; margin: 16px 0 8px; color: #e2e8f0; }
+
+    .alert {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 0.93rem;
+      border: 1px solid var(--border);
+    }
+    .alert-warn { background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.3); color: #fde68a; }
+    .alert-info { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.3); color: #bae6fd; }
+    .alert-ok { background: rgba(52, 211, 153, 0.08); border-color: rgba(52, 211, 153, 0.3); color: #a7f3d0; }
+
+    .steps { display: grid; gap: 14px; }
+
+    .step-card {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      color: #fff;
+    }
+
+    ul, ol { padding-left: 20px; margin: 8px 0; }
+    li { margin: 5px 0; color: #cbd5e1; }
+
+    pre {
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      margin: 10px 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    pre code { background: transparent; padding: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.025); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: rgba(56, 189, 248, 0.25); text-decoration: none; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .shot-card {
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .shot-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.5); }
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: #020617;
+    }
+    .shot-caption {
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      color: #e2e8f0;
+    }
+    .shot-caption span { color: var(--muted); font-weight: 400; font-size: 0.82rem; }
+
+    .search-bar {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.65);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin: 10px 0 14px;
+      outline: none;
+    }
+    .search-bar:focus { border-color: var(--accent); }
+
+    .pkg-list {
+      max-height: 360px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 8px;
+    }
+
+    .pkg-item {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pkg-item small { color: var(--muted); display: block; font-family: ui-monospace, monospace; font-size: 0.76rem; }
+    .pkg-ver { color: var(--accent); font-family: ui-monospace, monospace; white-space: nowrap; }
+
+    .dfu-timer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .timer-display {
+      font-size: 2.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+    .timer-phase { font-size: 1.05rem; font-weight: 600; min-height: 1.6em; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 90vh; max-width: 92vw; border-radius: 16px; border: 1px solid var(--border); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span>📱 iPhone 8 Plus Jailbreak</span>
+        <span class="badge">iOS 16.7.15 · Rootless</span>
+      </div>
+      <nav>
+        <button class="tab-btn active" data-tab="guide">Walkthrough</button>
+        <button class="tab-btn" data-tab="screenshots">Screenshots</button>
+        <button class="tab-btn" data-tab="tweaks">Tweaks &amp; Packages</button>
+        <button class="tab-btn" data-tab="dfu">DFU &amp; Baseband</button>
+        <button class="tab-btn" data-tab="troubleshooting">Troubleshooting</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>iPhone 8 Plus — iOS 16.7.15 Jailbreak Guide</h1>
+      <p>Complete real-world walkthrough using <strong>palera1n (Rootless)</strong> via palen1x, <strong>Hacktivator</strong> for baseband/IMEI activation bypass, Sileo + ElleKit, and a curated iOS 26-inspired glassmorphism tweak setup.</p>
+      <div class="stats-grid">
+        <div class="card stat-card"><div class="stat-label">Device</div><div class="stat-value">iPhone 8 Plus (A11)</div></div>
+        <div class="card stat-card"><div class="stat-label">iOS Version</div><div class="stat-value">16.7.15</div></div>
+        <div class="card stat-card"><div class="stat-label">Jailbreak</div><div class="stat-value">palera1n Rootless</div></div>
+        <div class="card stat-card"><div class="stat-label">Injector &amp; Store</div><div class="stat-value">ElleKit · Sileo 2.5.1</div></div>
+        <div class="card stat-card"><div class="stat-label">Packages</div><div class="stat-value">97 Installed (15 Tweaks)</div></div>
+      </div>
+    </section>
+
+    <!-- WALKTHROUGH TAB -->
+    <section id="tab-guide" class="section active">
+      <div class="alert alert-warn">
+        <strong>A11 + iOS 16 Requirement:</strong> On iPhone 8 / 8 Plus / X running iOS 16, palera1n requires <strong>no passcode</strong> to be set. If a passcode was ever set on iOS 16, erase all content and settings first — and do not set a passcode while jailbroken.
+      </div>
+
+      <h2>🛠️ Required Tools</h2>
+      <div class="card">
+        <table>
+          <thead><tr><th>Tool</th><th>Version</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://github.com/palera1n/palen1x/releases/tag/v1.2.1" target="_blank">palen1x</a></td><td><code>v1.2.1</code></td><td>Live-boot Linux environment with palera1n</td></tr>
+            <tr><td><a href="https://www.ventoy.net" target="_blank">Ventoy</a> / <a href="https://rufus.ie" target="_blank">Rufus</a></td><td>Latest</td><td>Flash palen1x ISO to an 8GB+ USB drive</td></tr>
+            <tr><td><a href="https://hackt1vator.com" target="_blank">Hacktivator</a></td><td><code>v1.5.1</code></td><td>Hello-screen activation bypass (baseband/IMEI failure)</td></tr>
+            <tr><td><a href="http://www.3u.com" target="_blank">3uTools</a></td><td>Latest</td><td>Verify device info and jailbreak status on Windows</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>📋 Step-by-Step Walkthrough</h2>
+      <div class="steps">
+        <div class="card step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Reset the iPhone (Clean State)</h3>
+            <p>Go to <strong>Settings → General → Transfer or Reset iPhone → Erase All Content and Settings</strong>. Skip if already stuck on the Hello activation screen.</p>
+          </div>
+        </div>
+
+        <div class="card step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Flash palen1x to USB &amp; Live Boot</h3>
+            <p>Flash <strong>palen1x v1.2.1</strong> ISO with Rufus or copy it to a Ventoy USB. Reboot your PC, open the boot menu (<code>F12</code>, <code>F10</code>, <code>F2</code>, or <code>DEL</code>), and boot into palen1x.</p>
+          </div>
+        </div>
+
+        <div class="card step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Jailbreak with palera1n (Rootless)</h3>
+            <pre><code>palera1n → Switch → Rootless → (Press Enter) → Start</code></pre>
+            <p>Follow the on-screen DFU countdown: hold <strong>Volume Down + Side (4s)</strong>, then release Side and hold <strong>Volume Down (10s)</strong>. Wait for the reboot.</p>
+          </div>
+        </div>
+
+        <div class="card step-card">
+          <div class="step-num">4</div>
+          <div>
+            <h3>Activation Bypass with Hacktivator (If Baseband Failed)</h3>
+            <p>Boot back into Windows, connect your jailbroken iPhone, open <strong>Hacktivator v1.5.1</strong>, and select <strong>Activation → Hello Activation</strong>. Confirm OK if prompted that jailbreak is required.</p>
+          </div>
+        </div>
+
+        <div class="card step-card">
+          <div class="step-num">5</div>
+          <div>
+            <h3>Verify &amp; Configure Sileo Sources</h3>
+            <p>Confirm jailbreak status in 3uTools, open the <strong>palera1n</strong> loader app to bootstrap Sileo, then add your repositories:</p>
+            <pre id="repos-block"><code>https://apt.procurs.us/
+https://ellekit.space/
+https://repo.palera.in/
+https://repo.chariz.com/
+https://havoc.app/
+http://apt.thebigboss.org/repofiles/cydia/
+https://therealhoodboy.github.io/coreux/
+https://mtac.app/repo/
+https://sparkdev.me/
+http://tigisoftware.com/repo/
+https://skitty.xyz/repo/
+https://ivintagelover.github.io/repo/</code></pre>
+            <button class="btn" onclick="copyText('repos-block', this)">📋 Copy All Repo URLs</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS TAB -->
+    <section id="tab-screenshots" class="section">
+      <h2>📸 Device Setup Screenshots</h2>
+      <p style="color: var(--muted);">Click any screenshot to inspect it full-size.</p>
+      <div class="gallery">
+        <div class="card shot-card" onclick="openLightbox('screenshots/Home.PNG')">
+          <img src="screenshots/Home.PNG" alt="Home Screen" loading="lazy" />
+          <div class="shot-caption">Home Screen <span>Atria · Solid Glass 2 · RoundDock</span></div>
+        </div>
+        <div class="card shot-card" onclick="openLightbox('screenshots/Lock.PNG')">
+          <img src="screenshots/Lock.PNG" alt="Lock Screen" loading="lazy" />
+          <div class="shot-caption">Lock Screen <span>Vitreux · VisibleIsland</span></div>
+        </div>
+        <div class="card shot-card" onclick="openLightbox('screenshots/Control.PNG')">
+          <img src="screenshots/Control.PNG" alt="Control Center" loading="lazy" />
+          <div class="shot-caption">Control Center <span>CC26 · CCSupport</span></div>
+        </div>
+        <div class="card shot-card" onclick="openLightbox('screenshots/Multi.JPG')">
+          <img src="screenshots/Multi.JPG" alt="Multitasking" loading="lazy" />
+          <div class="shot-caption">Multitasking <span>Zetsu Floating Windows</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWEAKS & PACKAGES TAB -->
+    <section id="tab-tweaks" class="section">
+      <h2>✨ Key Tweaks Installed</h2>
+      <div class="card">
+        <table>
+          <thead><tr><th>Tweak</th><th>Version</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SnowBoard</strong></td><td><code>1.5.37-Beta4-rootless</code></td><td>Icon theme engine</td></tr>
+            <tr><td><strong>Solid Glass 2</strong></td><td><code>2.2.1</code></td><td>iOS 26-style glassmorphism UI theme</td></tr>
+            <tr><td><strong>Vitreux</strong></td><td><code>1.3</code></td><td>Frosted glass &amp; blur UI effects</td></tr>
+            <tr><td><strong>Zetsu</strong></td><td><code>1.6.2</code></td><td>Windowed multitasking (floating app windows)</td></tr>
+            <tr><td><strong>GesturesXV</strong></td><td><code>1.6</code></td><td>iPhone X-style swipe gestures &amp; home bar</td></tr>
+            <tr><td><strong>CC26</strong></td><td><code>1.0.6</code></td><td>iOS 26-style Control Center</td></tr>
+            <tr><td><strong>CCSupport</strong></td><td><code>1.3.13-2</code></td><td>Control Center module support</td></tr>
+            <tr><td><strong>RoundDock Remastered</strong></td><td><code>1.0</code></td><td>Rounded floating dock UI</td></tr>
+            <tr><td><strong>VisibleIsland</strong></td><td><code>2.0</code></td><td>Dynamic Island UI overlay</td></tr>
+            <tr><td><strong>Atria</strong></td><td><code>1.4.1</code></td><td>Home Screen layout &amp; icon grid customization</td></tr>
+            <tr><td><strong>Choicy</strong></td><td><code>1.5.3-2</code></td><td>Per-app tweak injection control</td></tr>
+            <tr><td><strong>AppSync Unified</strong></td><td><code>116.0</code></td><td>Sideload unsigned IPA files (jailbroken mode)</td></tr>
+            <tr><td><strong>TrollStore Lite</strong></td><td><code>2.1.1</code></td><td>Fakesigned IPA installer with no 7-day limit (jailbroken mode)</td></tr>
+            <tr><td><strong>Filza File Manager</strong></td><td><code>4.0.1-3</code></td><td>Full filesystem access</td></tr>
+            <tr><td><strong>iCleaner Pro</strong></td><td><code>7.10.0</code></td><td>System cache &amp; junk cleaner</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>⚡ Automated Rootless Reinstall Script</h2>
+      <div class="card">
+        <p style="color: var(--muted); margin-bottom: 10px;">Run <code>scripts/reinstall-tweaks.sh</code> on your jailbroken iPhone (via NewTerm or SSH) to restore your custom Sileo repos and all 15 tweaks automatically:</p>
+        <pre id="script-cmd"><code>chmod +x scripts/reinstall-tweaks.sh
+sudo ./scripts/reinstall-tweaks.sh</code></pre>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn" onclick="copyText('script-cmd', this)">📋 Copy Command</button>
+          <a class="btn" href="scripts/reinstall-tweaks.sh" download>⬇️ Download reinstall-tweaks.sh</a>
+        </div>
+      </div>
+
+      <h2>📦 Full Sileo Package List (<span id="pkg-count">97</span>)</h2>
+      <div class="card">
+        <input id="pkg-search" class="search-bar" type="text" placeholder="Filter packages by name or bundle ID (e.g., snowboard, opa334, lib)..." />
+        <div id="pkg-list" class="pkg-list">Loading packages...</div>
+      </div>
+    </section>
+
+    <!-- DFU & BASEBAND TAB -->
+    <section id="tab-dfu" class="section">
+      <h2>⏱️ Interactive DFU Countdown (iPhone 8 Plus)</h2>
+      <div class="card dfu-timer">
+        <div class="timer-phase" id="dfu-phase">Connect iPhone via USB, then press Start when palen1x prompts for DFU</div>
+        <div class="timer-display" id="dfu-clock">04.0s</div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn" id="dfu-start-btn" onclick="startDfuTimer()">▶ Start 4s + 10s Countdown</button>
+          <button class="btn" onclick="resetDfuTimer()">↺ Reset</button>
+        </div>
+      </div>
+
+      <h2>📡 Baseband / IMEI Failure Explained</h2>
+      <div class="card">
+        <p>The <strong>baseband processor</strong> handles cellular service and stores the device's <strong>IMEI</strong>. When it fails on an iPhone 8/8 Plus:</p>
+        <ul>
+          <li>IMEI shows as blank or invalid, with permanent <strong>"No Service"</strong></li>
+          <li>Apple's activation servers reject both WiFi and iTunes activation, trapping the device on the <strong>Hello screen</strong></li>
+          <li><strong>Hacktivator v1.5.1</strong> uses the palera1n jailbreak to write an activation record directly to the device</li>
+          <li>WiFi, apps, camera, and tweaks work normally; cellular calls, SMS, and iMessage/FaceTime remain unavailable without hardware baseband repair</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TROUBLESHOOTING TAB -->
+    <section id="tab-troubleshooting" class="section">
+      <h2>🩺 Troubleshooting &amp; Tweak Audit</h2>
+      <div class="steps">
+        <div class="card">
+          <h3>Tweaks stop working after a reboot</h3>
+          <p>palera1n on iOS 16 is <strong>semi-tethered</strong>. A <strong>respring</strong> keeps the jailbreak active, while any full reboot returns to stock iOS — just boot palen1x and run palera1n again (no data is erased).</p>
+        </div>
+        <div class="card">
+          <h3>SpringBoard crash or bootloop from a tweak</h3>
+          <ul>
+            <li>Use <strong>Choicy</strong> to disable tweaks per-app or in SpringBoard.</li>
+            <li>If SpringBoard crashes repeatedly, ElleKit enters <strong>Safe Mode</strong> so you can remove the tweak in Sileo.</li>
+            <li>If it won't reach Safe Mode, boot palen1x with <strong>Safe Mode</strong> (<code>--safe-mode</code>) enabled.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tweak Compatibility &amp; Performance Notes</h3>
+          <ul>
+            <li><strong>Dock overlap (<code>Atria</code> + <code>RoundDock Remastered</code>):</strong> Both can style the dock — disable dock styling inside Atria if you notice visual overlap.</li>
+            <li><strong>Blur stacking (<code>Solid Glass 2</code> + <code>Vitreux</code> + <code>CC26</code>):</strong> Multiple heavy glass/blur tweaks on A11 can increase battery drain or cause occasional stutter.</li>
+            <li><strong>Sideloading overlap (<code>TrollStore Lite</code> + <code>AppSync Unified</code>):</strong> TrollStore Lite is generally preferred on rootless iOS 16; AppSync Unified is only needed if a specific installer depends on it.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Screenshot preview" />
+  </div>
+
+  <footer>
+    iPhone 8 Plus (iOS 16.7.15) Jailbreak Guide · <a href="https://github.com/elangob180/iphone8plus-jailbreak" target="_blank">View on GitHub</a>
+  </footer>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Lightbox
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    // Copy helper
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '✅ Copied!';
+        setTimeout(() => btn.innerText = orig, 1600);
+      });
+    }
+
+    // Load packages/installed-packages.txt
+    let allPackages = [];
+    fetch('packages/installed-packages.txt')
+      .then(r => r.text())
+      .then(text => {
+        allPackages = text.split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(l => l && !l.startsWith('#'))
+          .map(line => {
+            const m = line.match(/^(.+?):\((.+?)\)\s+(.+)$/);
+            return m ? { name: m[1], id: m[2], ver: m[3] } : { name: line, id: '', ver: '' };
+          });
+        document.getElementById('pkg-count').textContent = allPackages.length;
+        renderPackages('');
+      })
+      .catch(() => {
+        document.getElementById('pkg-list').innerHTML = '<div style="color:#94a3b8">Could not load packages/installed-packages.txt</div>';
+      });
+
+    function renderPackages(query) {
+      const q = query.toLowerCase();
+      const filtered = allPackages.filter(p =>
+        p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)
+      );
+      document.getElementById('pkg-list').innerHTML = filtered.map(p => `
+        <div class="pkg-item">
+          <div><strong>${p.name}</strong><small>${p.id}</small></div>
+          <span class="pkg-ver">${p.ver}</span>
+        </div>
+      `).join('') || '<div style="color:#94a3b8">No matching packages.</div>';
+    }
+
+    document.getElementById('pkg-search').addEventListener('input', e => renderPackages(e.target.value));
+
+    // DFU 4s + 10s interactive timer
+    let dfuInterval = null;
+    function resetDfuTimer() {
+      clearInterval(dfuInterval);
+      dfuInterval = null;
+      document.getElementById('dfu-phase').textContent = 'Connect iPhone via USB, then press Start when palen1x prompts for DFU';
+      document.getElementById('dfu-clock').textContent = '04.0s';
+      document.getElementById('dfu-clock').style.color = '#38bdf8';
+    }
+
+    function startDfuTimer() {
+      clearInterval(dfuInterval);
+      let phase = 1;
+      let remaining = 4.0;
+      const phaseEl = document.getElementById('dfu-phase');
+      const clockEl = document.getElementById('dfu-clock');
+      phaseEl.textContent = 'HOLD Volume Down + Side button together...';
+      clockEl.style.color = '#fbbf24';
+
+      dfuInterval = setInterval(() => {
+        remaining = Math.max(0, remaining - 0.1);
+        clockEl.textContent = remaining.toFixed(1).padStart(4, '0') + 's';
+        if (remaining <= 0) {
+          if (phase === 1) {
+            phase = 2;
+            remaining = 10.0;
+            phaseEl.textContent = 'RELEASE Side button — KEEP HOLDING Volume Down!';
+            clockEl.style.color = '#38bdf8';
+          } else {
+            clearInterval(dfuInterval);
+            phaseEl.textContent = '✅ Release Volume Down — Screen should be black (DFU Mode)';
+            clockEl.textContent = 'DONE';
+            clockEl.style.color = '#34d399';
+          }
+        }
+      }, 100);
+    }
+  </script>
+</body>
+</html>
